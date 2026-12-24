@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin login</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-login-page">
+  <main class="login-card">
+    <p class="eyebrow">Portfolio administration</p>
+    <h1>Sign in</h1>
+    <form id="login-form" class="admin-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="button" type="submit">Sign in</button>
+      <p id="login-status" role="status"></p>
+    </form>
+  </main>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const status = document.getElementById("login-status");
+      const button = form.querySelector("button");
+      button.disabled = true;
+      status.textContent = "";
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error(await response.text());
+        location.href = "/admin/dashboard";
+      } catch (error) {
+        status.textContent = error.message || "Login failed";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

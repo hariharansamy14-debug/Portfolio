@@ -1,0 +1,1 @@
+ALTER TABLE experience ADD COLUMN status TEXT NOT NULL DEFAULT '';

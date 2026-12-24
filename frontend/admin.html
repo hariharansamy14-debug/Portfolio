@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio CMS</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand" href="/" target="_blank"><span>HM</span><b>Portfolio CMS</b></a>
+    <nav aria-label="Admin">
+      <a href="/admin/dashboard" data-admin-route="/admin/dashboard">Dashboard</a>
+      <a href="/admin/pages" data-admin-route="/admin/pages">Pages</a>
+      <a href="/admin/sections" data-admin-route="/admin/sections">Sections</a>
+      <a href="/admin/profile" data-admin-route="/admin/profile">Profile & settings</a>
+      <a href="/admin/projects" data-admin-route="/admin/projects">Projects</a>
+      <a href="/admin/skills" data-admin-route="/admin/skills">Skills</a>
+      <a href="/admin/experience" data-admin-route="/admin/experience">Experience</a>
+      <a href="/admin/education" data-admin-route="/admin/education">Education</a>
+      <a href="/admin/certifications" data-admin-route="/admin/certifications">Certifications</a>
+      <a href="/admin/resume" data-admin-route="/admin/resume">Resume</a>
+      <a href="/admin/media" data-admin-route="/admin/media">Media</a>
+      <a href="/admin/navigation" data-admin-route="/admin/navigation">Navigation</a>
+      <a href="/admin/theme" data-admin-route="/admin/theme">Theme</a>
+      <a href="/admin/settings" data-admin-route="/admin/settings">Global settings</a>
+      <a href="/admin/messages" data-admin-route="/admin/messages">Messages</a>
+    </nav>
+    <button id="logout" class="text-button" type="button">Sign out</button>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-header">
+      <p>Workspace / <strong id="admin-location">Dashboard</strong></p>
+      <a class="admin-status" href="/" target="_blank"><i></i> View site</a>
+    </header>
+    <div class="admin-content">
+      <div id="cms-notice" class="cms-notice" role="status"></div>
+      <div id="cms-root"></div>
+    </div>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

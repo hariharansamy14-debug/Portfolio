@@ -1,0 +1,7 @@
+portfolio.db
+*.db
+*.exe
+.env
+uploads/*
+!uploads/profile.png
+!uploads/.gitkeep
