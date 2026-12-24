@@ -11,27 +11,7 @@ A lightweight full-stack portfolio using HTML, CSS, JavaScript, Go, and SQLite.
 - `database/seeds/`: initial seed data
 - `uploads/`: persistent uploads and the default profile portrait
 
-## Run locally
 
-Go 1.22+ is required.
-
-Windows PowerShell:
-
-```powershell
-$env:ADMIN_USERNAME='admin'
-$env:ADMIN_PASSWORD='replace-with-a-strong-local-password'
-$env:WEB3FORMS_ACCESS_KEY='replace-with-your-web3forms-access-key'
-$env:PORT='8080'
-$root = (Resolve-Path '.').Path
-if (-not (Test-Path "$root\backend\go.mod")) { throw 'Run these commands from the portfolio project root.' }
-$env:DB_PATH="$root\portfolio.db"
-$env:FRONTEND_DIR="$root\frontend\public"
-$env:ADMIN_TEMPLATE="$root\frontend\admin.html"
-$env:LOGIN_TEMPLATE="$root\frontend\admin-login.html"
-$env:UPLOAD_DIR="$root\uploads"
-Set-Location "$root\backend"
-go run .
-```
 
 Replace the password placeholder with a strong local password before running. The initial
 administrator is created on the first startup; the configured username and password must
